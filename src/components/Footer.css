@@ -1,0 +1,40 @@
+/* ── Footer ── */
+.snap-footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  clear: both;
+  position: static !important;
+  width: 100%;
+  background: var(--bg-dark);
+}
+.footer-logo-sf {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.footer-logo-sf span { color: var(--red); }
+.footer-links-sf {
+  display: flex;
+  gap: 24px;
+}
+.footer-links-sf a {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links-sf a:hover { color: var(--red); }
+
+@media (max-width: 900px) {
+  .snap-footer { padding: 18px 24px; }
+}

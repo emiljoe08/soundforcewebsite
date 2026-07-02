@@ -1,0 +1,172 @@
+/* ===== SERVICES PAGE ===== */
+.services-page {
+  background: var(--bg-dark);
+  min-height: 100vh;
+  padding-top: 120px;
+}
+
+.services-page__header {
+  padding: 40px 48px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.services-page__header p {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 600px;
+  margin-top: 24px;
+}
+
+.services-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+}
+
+.service-block {
+  background: rgba(255,255,255,0.02);
+  padding: 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-block__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.service-block__icon {
+  color: var(--red);
+}
+
+.service-block__title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.service-block__desc {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+  max-width: 500px;
+}
+
+.service-block__content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+}
+
+.service-block__features h4 {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--red);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.service-block__features ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-block__features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--cream);
+}
+
+.service-block__check {
+  color: var(--red);
+}
+
+.service-block__tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.tier-card {
+  background: #0a0a0a;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid transparent;
+  transition: border 0.3s;
+}
+
+.tier-card--popular {
+  border: 1px solid var(--red);
+}
+
+.tier-card__badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.tier-card__name {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tier-card__price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  color: var(--cream);
+  margin: 12px 0;
+}
+
+.tier-card__desc {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.services-page__cta {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.services-page__cta h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .service-block__content {
+    grid-template-columns: 1fr;
+  }
+  .service-block__tiers {
+    grid-template-columns: 1fr;
+  }
+  .services-page__header, .services-page__list {
+    padding: 24px;
+  }
+}

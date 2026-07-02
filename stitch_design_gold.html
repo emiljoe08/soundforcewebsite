@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SoundForce | Precision Audio Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#3c2f00",
+                    "surface-tint": "#c6c6c6",
+                    "surface-container-low": "#1b1b1b",
+                    "tertiary-container": "#000000",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-tertiary-container": "#767575",
+                    "secondary-fixed": "#ffe088",
+                    "background": "#000000",
+                    "surface": "#131313",
+                    "on-secondary-fixed": "#241a00",
+                    "secondary": "#e9c349",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed-dim": "#e9c349",
+                    "tertiary": "#c8c6c5",
+                    "surface-variant": "#353535",
+                    "on-secondary-container": "#342800",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "on-primary": "#303030",
+                    "secondary-container": "#af8d11",
+                    "inverse-on-surface": "#303030",
+                    "on-surface-variant": "#cfc4c5",
+                    "surface-container": "#1f1f1f",
+                    "inverse-primary": "#5e5e5e",
+                    "primary-container": "#000000",
+                    "surface-container-highest": "#353535",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-container": "#757575",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#474747",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "inverse-surface": "#e2e2e2",
+                    "error-container": "#93000a",
+                    "on-surface": "#e2e2e2",
+                    "surface-bright": "#393939",
+                    "on-background": "#e2e2e2",
+                    "surface-dim": "#131313",
+                    "primary": "#c6c6c6",
+                    "outline-variant": "#4c4546",
+                    "outline": "#988e90",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#313030",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "primary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px",
+                    "max-width": "1440px",
+                    "gutter": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "body-lg": ["Sora"],
+                    "technical-mono": ["Sora"],
+                    "body-md": ["Sora"],
+                    "label-caps": ["Sora"],
+                    "headline-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "technical-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            -webkit-font-smoothing: antialiased;
+        }
+        .metallic-border {
+            border: 1px solid rgba(233, 195, 73, 0.2);
+            position: relative;
+        }
+        .metallic-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(233,195,73,0.3) 0%, transparent 50%, rgba(233,195,73,0.1) 100%) border-box;
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(233, 195, 73, 0.15);
+        }
+        .gold-slider-thumb {
+            width: 4px;
+            height: 24px;
+            background: #e9c349;
+            box-shadow: 0 0 10px rgba(233, 195, 73, 0.6);
+        }
+        .vu-meter-bar {
+            background: linear-gradient(to top, #342800 0%, #e9c349 80%, #ffffff 100%);
+        }
+        .etched-groove {
+            background: #0a0a0a;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-secondary-container/50 shadow-[0_0_15px_rgba(212,175,55,0.1)] flex justify-between items-center px-margin-mobile h-16 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary active:scale-95 duration-200">menu</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tighter text-secondary uppercase">SoundForce</h1>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary active:scale-95 duration-200">settings_input_component</span>
+</div>
+</header>
+<main class="pt-16 pb-20">
+<!-- Hero Section -->
+<section class="relative h-[85vh] flex items-end overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Hero background showing the luxury interior of a high-end sedan with custom gold-accented audio speaker components integrated into the door panels and A-pillars. The lighting is warm and cinematic, highlighting the rich leather textures and metallic finishes." class="w-full h-full object-cover brightness-75 grayscale-[0.2]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALGEDVIRCCL5I6pXsJbunvxcv-vJxo3mkI8Hyw1cPOtrryuVTZyb6onhC17PIX4tPq-cwFg9M2mXltCnRNes8oZV_H8P08b_FXKV_io4FX61FRJVq3CxzXN6foVYct9a6eACCt-dyTM2QKyxh1UsNffe8HsxT35nZTJ3QdDPdJ5TVmvbojPa3CMKxU0Jgng5DfhIUxoA4dadmo4chqlV9WwIgKbTErW3VwcvU1mouRT8a0jxl_e6-fNk41b9QoOk4UP3FL1GKOp6GY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-mobile pb-12 w-full">
+<div class="inline-block border-l-2 border-secondary pl-4 mb-4">
+<span class="font-technical-mono text-technical-mono text-secondary tracking-widest uppercase">Sonic Perfection</span>
+</div>
+<h2 class="font-display-lg text-display-lg leading-[1.1] mb-6 text-on-surface">Master Your <span class="text-secondary">Sound</span></h2>
+<div class="flex gap-4">
+<button class="px-6 py-3 border border-secondary text-secondary font-label-caps text-label-caps uppercase hover:bg-secondary/10 transition-all gold-glow active:scale-95">
+                        Inquiry
+                    </button>
+<button class="px-6 py-3 bg-secondary text-on-secondary font-label-caps text-label-caps uppercase active:scale-95 transition-all">
+                        Experience
+                    </button>
+</div>
+</div>
+</section>
+<!-- Precision Services Grid -->
+<section class="px-margin-mobile py-16 bg-background">
+<div class="mb-10">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Precision Services</h3>
+<div class="w-12 h-px bg-secondary"></div>
+</div>
+<div class="grid gap-6">
+<!-- Service Item: Speakers -->
+<div class="metallic-border bg-surface-container-low p-container-padding flex flex-col gap-6 group">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase block mb-1">Module 01</span>
+<h4 class="font-headline-md text-headline-md">Speakers</h4>
+</div>
+<div class="flex items-end gap-1 h-8">
+<div class="vu-meter-bar w-1 h-3 opacity-30"></div>
+<div class="vu-meter-bar w-1 h-5 opacity-50"></div>
+<div class="vu-meter-bar w-1 h-8"></div>
+<div class="vu-meter-bar w-1 h-4 opacity-40"></div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="relative pt-4">
+<div class="flex justify-between font-technical-mono text-[10px] text-on-tertiary-container mb-2 uppercase">
+<span>High Frequency</span>
+<span class="text-secondary">85%</span>
+</div>
+<div class="h-1 etched-groove relative rounded-full">
+<div class="absolute top-1/2 left-[85%] -translate-y-1/2 gold-slider-thumb rounded-full"></div>
+</div>
+</div>
+<div class="flex justify-between text-on-tertiary-container font-technical-mono text-technical-mono">
+<span>SAMPLE: 192KHZ</span>
+<span>BIT: 24-BIT</span>
+</div>
+</div>
+</div>
+<!-- Service Item: Subwoofers -->
+<div class="metallic-border bg-surface-container-low p-container-padding flex flex-col gap-6 group">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase block mb-1">Module 02</span>
+<h4 class="font-headline-md text-headline-md">Subwoofers</h4>
+</div>
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-secondary/30 relative">
+<div class="w-1 h-4 bg-secondary absolute -top-1 left-1/2 -translate-x-1/2"></div>
+<span class="font-technical-mono text-[10px] text-secondary">32Hz</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="relative pt-4">
+<div class="flex justify-between font-technical-mono text-[10px] text-on-tertiary-container mb-2 uppercase">
+<span>LFE Dynamics</span>
+<span class="text-secondary">92%</span>
+</div>
+<div class="h-1 etched-groove relative rounded-full">
+<div class="absolute top-1/2 left-[92%] -translate-y-1/2 gold-slider-thumb rounded-full"></div>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md leading-snug">Ultra-low frequency response engineered for visceral impact without distortion.</p>
+</div>
+</div>
+<!-- Service Item: Custom Enclosures -->
+<div class="metallic-border bg-surface-container-low p-container-padding flex flex-col gap-6 group">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase block mb-1">Module 03</span>
+<h4 class="font-headline-md text-headline-md">Custom Enclosures</h4>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl">architecture</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-black/40 border border-outline-variant/30 p-3">
+<span class="block font-technical-mono text-[10px] text-on-tertiary-container uppercase">Material</span>
+<span class="font-body-md text-secondary">Carbon Fiber</span>
+</div>
+<div class="bg-black/40 border border-outline-variant/30 p-3">
+<span class="block font-technical-mono text-[10px] text-on-tertiary-container uppercase">Finish</span>
+<span class="font-body-md text-secondary">Gold Milled</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Installation Gallery -->
+<section class="py-16 bg-surface-container-lowest overflow-hidden">
+<div class="px-margin-mobile mb-10 flex justify-between items-end">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Installation Gallery</h3>
+<div class="w-12 h-px bg-secondary"></div>
+</div>
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase">01 / 08</span>
+</div>
+<div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-margin-mobile px-margin-mobile">
+<div class="flex-none w-[85vw] snap-center">
+<div class="metallic-border overflow-hidden mb-4 aspect-[4/5]">
+<img alt="Close-up of a custom subwoofer enclosure featuring a carbon fiber weave exterior and precision-milled gold metallic accents. The JL Audio logo is prominently visible on the gold speaker cone, reflecting a professional high-fidelity studio light. Deep black background emphasizes the luxury materials." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTOH14GVE55Km43u0_DLkdhYaqbVHo2y2BpfmjdQy8C0YpFz8xhhumfLE3bHEcOFAFu7G1DKafh23h2hyIjV0by1iP0ivOli-cmUAgxd3-lPzVAwoQaeanFejkjDAIfrSE6CRyRcp5fxVbkpvlHnFJ1EloKxa37wdBHHmNf9pHAiRfSDIhWBEvKtIPFImqQJVYVG91EWkEj8ymGVgAsolyBwAwVSGEukQdSL1z45YpzPBV_-98Hm9-FWbYEGM6-Eq8rMf5NtGzJUwi"/>
+</div>
+<h5 class="font-label-caps text-label-caps text-on-surface uppercase mb-1">Project V12 | Obsidian Edition</h5>
+<p class="text-on-tertiary-container font-technical-mono text-[11px]">HYPERCAR AUDIO INTEGRATION</p>
+</div>
+<div class="flex-none w-[85vw] snap-center">
+<div class="metallic-border overflow-hidden mb-4 aspect-[4/5]">
+<div class="w-full h-full bg-cover bg-center" data-alt="A wide perspective shot of a bespoke luxury car interior featuring multiple high-end speakers integrated into the door panels with glowing gold LED rings around the speaker grilles. The leather is a deep navy blue, contrasting with the warm gold highlights. The atmosphere is sophisticated and futuristic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDeNXk-wx1vrSBktbHR9er2AGJCtCmdoikV-RFzLFCcPUdLzdijsEboQKPVtVX2LbZoklKQ1Eow4gQ2OYIGEc3N6VMlF-vIykdM0kNPMae6L9EZEI-0RiUu3LWNpg_f9j38DlT2IJ7H9lIEFROG-Nt3n37beM4VV8Gtj_01yZvjSwEaPNDfSQLZawKDi6B_L9x2tA-5adkIjp7kaKQbcgTVwZIE5kbotxr0M7EMTrT5mF5E1C6S1LgFTmQIE0zVf-IaubGQzVzK5IJi')"></div>
+</div>
+<h5 class="font-label-caps text-label-caps text-on-surface uppercase mb-1">Bespoke G-Class | Gold Series</h5>
+<p class="text-on-tertiary-container font-technical-mono text-[11px]">FULL INTERIOR SONIC RECONSTRUCTION</p>
+</div>
+</div>
+<!-- Gallery Indicators -->
+<div class="flex justify-center gap-2 mt-8">
+<div class="w-8 h-1 bg-secondary"></div>
+<div class="w-8 h-1 bg-surface-variant"></div>
+<div class="w-8 h-1 bg-surface-variant"></div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-outline-variant/30 flex flex-col items-center gap-unit py-10 px-margin-mobile mb-20 bg-surface-container-lowest">
+<span class="font-label-caps text-label-caps text-secondary uppercase">SoundForce</span>
+<div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-2">
+<a class="font-technical-mono text-technical-mono text-on-tertiary-container hover:text-secondary underline-offset-4 hover:underline transition-opacity duration-300" href="#">Privacy</a>
+<a class="font-technical-mono text-technical-mono text-on-tertiary-container hover:text-secondary underline-offset-4 hover:underline transition-opacity duration-300" href="#">Terms</a>
+<a class="font-technical-mono text-technical-mono text-on-tertiary-container hover:text-secondary underline-offset-4 hover:underline transition-opacity duration-300" href="#">Support</a>
+<a class="font-technical-mono text-technical-mono text-on-tertiary-container hover:text-secondary underline-offset-4 hover:underline transition-opacity duration-300" href="#">Contact</a>
+</div>
+<p class="font-technical-mono text-[10px] text-on-tertiary-container/50 text-center mt-6 leading-relaxed">
+                © 2024 SOUNDFORCE PRECISION AUDIO. ALL RIGHTS RESERVED.
+            </p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-secondary-container/50 shadow-[0_-4px_20px_rgba(0,0,0,0.8)] flex justify-around items-center h-20 pb-safe w-full">
+<a class="flex flex-col items-center justify-center text-secondary border-t-2 border-secondary pt-2 scale-105 active:brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined active-icon">home_max</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container pt-2 hover:text-secondary-fixed active:brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined">graphic_eq</span>
+<span class="font-label-caps text-[10px] mt-1">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container pt-2 hover:text-secondary-fixed active:brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined">subscriptions</span>
+<span class="font-label-caps text-[10px] mt-1">Gallery</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container pt-2 hover:text-secondary-fixed active:brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-caps text-[10px] mt-1">Booking</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for sliders and vu-meters
+        document.querySelectorAll('.etched-groove').forEach(groove => {
+            groove.addEventListener('touchstart', (e) => {
+                const thumb = groove.querySelector('.gold-slider-thumb');
+                const updatePosition = (touch) => {
+                    const rect = groove.getBoundingClientRect();
+                    let percentage = ((touch.clientX - rect.left) / rect.width) * 100;
+                    percentage = Math.max(0, Math.min(100, percentage));
+                    thumb.style.left = `${percentage}%`;
+                    groove.previousElementSibling.querySelector('.text-secondary').textContent = `${Math.round(percentage)}%`;
+                };
+                updatePosition(e.touches[0]);
+                
+                const moveHandler = (moveEvent) => updatePosition(moveEvent.touches[0]);
+                const endHandler = () => {
+                    document.removeEventListener('touchmove', moveHandler);
+                    document.removeEventListener('touchend', endHandler);
+                };
+                document.addEventListener('touchmove', moveHandler);
+                document.addEventListener('touchend', endHandler);
+            });
+        });
+
+        // Atmospheric VU meter animation
+        setInterval(() => {
+            document.querySelectorAll('.vu-meter-bar').forEach(bar => {
+                const height = Math.random() * 100;
+                bar.style.height = `${height}%`;
+                bar.style.opacity = 0.3 + (height / 100) * 0.7;
+            });
+        }, 150);
+    </script>
+</body></html>

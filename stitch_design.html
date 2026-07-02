@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SoundForce | High-Performance Automotive Audio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#00dbe9",
+                        "surface": "#111317",
+                        "primary-fixed": "#7df4ff",
+                        "on-background": "#e2e2e7",
+                        "on-primary-fixed-variant": "#004f54",
+                        "tertiary": "#f8f4f7",
+                        "surface-bright": "#37393d",
+                        "primary": "#dbfcff",
+                        "on-tertiary": "#303032",
+                        "on-secondary": "#480081",
+                        "outline-variant": "#3b494b",
+                        "secondary-fixed": "#efdbff",
+                        "surface-container-low": "#1a1c1f",
+                        "secondary-container": "#7701d0",
+                        "on-primary-container": "#006970",
+                        "on-surface": "#e2e2e7",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "on-tertiary-container": "#5f5e60",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-secondary-container": "#dcb7ff",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#1e2023",
+                        "surface-dim": "#111317",
+                        "inverse-primary": "#006970",
+                        "inverse-on-surface": "#2e3034",
+                        "on-error": "#690005",
+                        "background": "#111317",
+                        "inverse-surface": "#e2e2e7",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0c0e12",
+                        "tertiary-fixed": "#e4e2e4",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "on-surface-variant": "#b9cacb",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "secondary": "#dcb8ff",
+                        "on-primary-fixed": "#002022",
+                        "on-primary": "#00363a",
+                        "primary-fixed-dim": "#00dbe9",
+                        "surface-container-high": "#282a2e",
+                        "on-secondary-fixed": "#2c0051",
+                        "tertiary-container": "#dbd8db",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#333539",
+                        "surface-variant": "#333539",
+                        "outline": "#849495",
+                        "primary-container": "#00f0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Sora"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-level-1 {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-level-2 {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.1);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #00dbe9 0%, #dcb8ff 100%);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 30px rgba(0, 219, 233, 0.3);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 219, 233, 0.5);
+        }
+        .scrolling-container::-webkit-scrollbar {
+            display: none;
+        }
+        .masonry {
+            columns: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .masonry { columns: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry { columns: 3; }
+        }
+        .performance-pill {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 219, 233, 0.3);
+            color: #00dbe9;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed-dim/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,219,233,0.1)]">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<img alt="SoundForce Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtaLeNKIjJHf6_9VBVM_5ivjImVL5ZkA_jeQk23H4AxPRXqublCori5E-Ib8RL_Cz0OBqO3C6LmsuQU68_0MTfMsZ72qU44kjgyPPTxQZMoQu_Lu4gqeNEAm6I3AaKBkqXmIabvBjKxJFNp-Jeg8SCIVeOiIbZhj7zaWTMLBfH0QLjFauvpwYZSB0Ip--0RhjnRmaVIxvJdVWItQOYhCPgwDpE3dcPHTtiib_p8mamdcCJ29YNRLT3lsI26sKqA7gHXeYLKN9_pOVa"/>
+<span class="font-headline-md text-headline-md font-bold text-primary-fixed-dim tracking-tighter">SoundForce</span>
+</div>
+<nav class="hidden md:flex space-x-8">
+<a class="text-primary-fixed-dim font-bold transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Gallery</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Installations</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">search</span>
+<span class="material-symbols-outlined text-primary-fixed-dim cursor-pointer active:scale-95 transition-transform md:hidden">menu</span>
+<button class="hidden md:block primary-gradient text-on-primary-fixed px-6 py-2 rounded-full font-label-caps text-label-caps glow-hover transition-all">Book Consult</button>
+</div>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative h-[90vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center scale-105 animate-[pulse_10s_infinite]" data-alt="A cinematic, low-angle shot of a luxury sports car interior at night, illuminated by custom neon blue and purple LED strips accentuating the carbon fiber dashboard and a high-end integrated sound system. The lighting is moody and futuristic, with soft glows reflecting off leather seats and metallic surfaces, creating a high-contrast technological atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEOIXyW8buizN6VMHcV2UWlrhsHcb_R8ePVGPP6-_YGlpCQR4Bzq-lvjkX3hC7bmERRzvoM3u-yaR3hTPzNQhQc_bR0aWoGbTYGrX2lnjJOEbl8R6lwjcvlD_X1vjER2v1t7oZapXV5a93r51cy2JCxvoy9FOWvBcfTPyqGdKk7mdL8Xw7xb8FWzLHZybU7-i_LBh55t5pyUN-V-1FqmnNfyapx1JqLUtT7kfk5SORNUABVWLz4-_bOkegR39hJwlV4p_RE5JmigG7')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-2xl space-y-6">
+<div class="flex items-center gap-2">
+<div class="h-[2px] w-12 bg-primary-fixed-dim"></div>
+<span class="font-label-caps text-label-caps text-primary-fixed-dim tracking-widest">ELITE AUTOMOTIVE AUDIO</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary text-glow leading-tight">Upgrade Your Sound.<br/><span class="text-secondary">Own the Road.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Experience pure acoustic power and luxury in every drive. We engineer immersive soundscapes tailored to your vehicle's unique physics.</p>
+<div class="pt-4">
+<button class="primary-gradient px-10 py-4 rounded-xl font-label-caps text-label-caps text-on-primary-fixed shadow-[0_0_40px_rgba(0,219,233,0.3)] hover:scale-105 active:scale-95 transition-all">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Audio Visualizer Decorative Component -->
+<div class="absolute bottom-12 right-margin-desktop hidden lg:flex items-end gap-1 h-32">
+<div class="w-2 bg-primary animate-[bounce_1.2s_infinite]" style="height: 40%;"></div>
+<div class="w-2 bg-primary-fixed-dim animate-[bounce_0.8s_infinite]" style="height: 70%;"></div>
+<div class="w-2 bg-secondary animate-[bounce_1.5s_infinite]" style="height: 100%;"></div>
+<div class="w-2 bg-primary animate-[bounce_1.1s_infinite]" style="height: 60%;"></div>
+<div class="w-2 bg-secondary-fixed-dim animate-[bounce_0.9s_infinite]" style="height: 85%;"></div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center space-y-4 mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Precision Engineered Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">From subtle enhancements to extreme performance builds, our lab delivers perfection.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Speakers -->
+<div class="glass-level-1 p-8 rounded-2xl group hover:glass-level-2 transition-all">
+<div class="w-16 h-16 rounded-xl primary-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-on-primary-fixed">speaker</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary-fixed-dim">Speakers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pristine clarity for every note. High-frequency tweeters and mid-range drivers tuned for accuracy.</p>
+</div>
+<!-- Subwoofers -->
+<div class="relative glass-level-1 p-8 rounded-2xl group hover:glass-level-2 transition-all overflow-hidden">
+<div class="absolute -right-8 -top-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<img class="w-32 h-32 object-cover" data-alt="Close-up artistic photography of a high-end subwoofer cone with deep carbon fiber texture and a glowing neon blue ring around the edge. The shot focuses on the intricate material details and the atmospheric lighting within a car trunk environment, emphasizing bass performance and aesthetic design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLLhhRpI3Y0LPfNxOaxAtP9aI-HH_C9Ba_4u8ZhKVftHZIXFvvA8-3wXk0gscDX8BviLQcBGYyOzHjaY-DQJQRKELAVt3Y6t6joPSDXq0t0wDHHfZ7owWNh0KZFpGVwO0ZxyYsHkkX1AtLRZjKyfesVWVBVeliHk8W2ykyTuSOxkIF2zP6nBLUnDQB3gZk3HwdZPqGZ9B5bjuSSMdvXz5i3GP8Au30cSZQmTqFumfjAEW5BJIV0A0cwosL7Kjr3b97b-32wu0Zp0eW"/>
+</div>
+<div class="w-16 h-16 rounded-xl primary-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-on-primary-fixed">speaker_group</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary-fixed-dim">Subwoofers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Feel the power of deep, cinematic bass. Custom-enclosed solutions for bone-shaking low ends.</p>
+</div>
+<!-- Amplifiers -->
+<div class="relative glass-level-1 p-8 rounded-2xl group hover:glass-level-2 transition-all overflow-hidden">
+<div class="absolute -right-8 -top-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<img class="w-32 h-32 object-cover" data-alt="A professional-grade car audio amplifier with a brushed metal finish and internal neon purple lighting visible through cooling vents. The device features gold-plated terminals and glowing indicator lights, suggesting extreme power and high-fidelity signal processing in a premium automotive audio setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiZZNj9xTyK9zeMnmnusRqj1ZdgglTBPkd_aahu4tUalOFPEVy387IQUai7fzwelBLx4MaziJlTJe57-ge4nGuDklgOaeeXKlFMWCa0Xla7qMS7u6QjE8E7rUMAXDx-SVhkn3DwAc9FnRrSiZdr1_0xeVp8aPjuUTk3IRX0aLlTr4D9LffnfDspQSm9iZwkSIJhRLLNvtJkQ0SBVomvOPdCQpb6wtRAxZtWA6yugjQo1bLdDWd1kSNFkqVCGYXnP4xKypGbVjWSdnw"/>
+</div>
+<div class="w-16 h-16 rounded-xl primary-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-on-primary-fixed">settings_input_component</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary-fixed-dim">Amplifiers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Maximize your system's true potential with efficient, high-current power stages.</p>
+</div>
+<!-- Soundproofing -->
+<div class="glass-level-1 p-8 rounded-2xl group hover:glass-level-2 transition-all">
+<div class="w-16 h-16 rounded-xl primary-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-on-primary-fixed">noise_control_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary-fixed-dim">Soundproofing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Silent roads, superior acoustics. We eliminate road noise to let your music take center stage.</p>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="space-y-4">
+<h2 class="font-headline-lg text-headline-lg">Installation Masterpieces</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Visual artistry meets acoustic science in our recent builds.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 rounded-full border border-outline font-label-caps text-label-caps hover:bg-surface-tint/10 transition-colors">VIEW ALL</button>
+</div>
+</div>
+<div class="masonry">
+<div class="mb-6 break-inside-avoid glass-level-1 rounded-2xl overflow-hidden group">
+<div class="relative overflow-hidden aspect-[4/5]">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="A stunning custom car trunk audio installation featuring multiple speakers and a large central subwoofer, all housed in a carbon fiber and glass enclosure. Vibrant neon purple and blue LED lights trace the lines of the installation, reflecting off high-gloss surfaces and creating a deep, immersive visual experience in a dark garage setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfT-6JpQYb6XjHnsgj9osdcCLye1NbINw-vaVV2or4XGf0A8EBtx7Kea0KCow5ZPEHjX0bzzLjdvqds21_p5ZJDZ-eTEqqqVKCrI62iuqGqFpkON9Nl1I7E4rJ3qsbhykFPwHa9_LHJ3RWyjcxm46ygdne_l__pdp5LXfNr9clAV9w_H3Ixo_sJYEnUBJGeIjR08jOpujjo9hdJ6d6rTCiygjX7ZREiczwvF9e0OHxMggu59fBBy8mO3z5Hg6oVG3GlZ4SpqocmsR7')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="performance-pill px-3 py-1 rounded-full text-[10px]">CARBON FIBER</span>
+<span class="performance-pill px-3 py-1 rounded-full text-[10px]">RGB SYNC</span>
+</div>
+</div>
+</div>
+<div class="mb-6 break-inside-avoid glass-level-1 rounded-2xl overflow-hidden group">
+<div class="relative overflow-hidden aspect-video">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="An extreme close-up of a high-performance car speaker mounted in a door panel, showing the yellow Kevlar cone and a massive chrome phase plug. The surrounding panel is wrapped in premium Alcantara with contrasting blue stitching, illuminated by a subtle hidden LED glow that highlights the textures and precision engineering." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbiSszdDf9e3CxUYfHxfpLpc8vw6EKVglvYi1e3nM-fai89HOxWdfK7frb2MzleNpnFmPmzkbxZylOipoOCoAcEZcUhXT7r61BQmMlrXOKxiEJmLxYcii0TqvZe-Nymi51itXzW6sTB9dJmhbGNpbmn1YfW7dAQKWSuVrnpwfdL5GMLAhfH42qR90dGqcCik2kRr_6TK3mEDEoQkC9S3Cc8cWN9cRMQMIctpwSZjoHbha_vBuHZVLjlJQkJiThwcx6AAyG25StqZ8H')"></div>
+<div class="absolute bottom-4 left-4">
+<span class="performance-pill px-3 py-1 rounded-full text-[10px]">1000W PEAK</span>
+</div>
+</div>
+</div>
+<div class="mb-6 break-inside-avoid glass-level-1 rounded-2xl overflow-hidden group">
+<div class="relative overflow-hidden aspect-square">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="A professional automotive audio rack featuring four identical high-end amplifiers stacked vertically behind a plexiglass window. The wiring is meticulously organized with high-gauge braided cables, and a cool cyan backlight illuminates the entire setup, emphasizing the technological and professional nature of the SoundForce installation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBswBwaYUCrRrfzynAbcW_mAuXdnfQ2Qg7EHBEZUHyGnvXdUEhuzvs6D03ZLOHLyKSITDh2KsIRmeB07Un9aOwOIzpxDStJZWXLmsvCMp0utE0MQNyqjRBUJG6B2wiBAP1sjAuUEmAgY8W2524Tua1y9AN7I1HciB9pljqkYK9HGQ_ph8mdKorrR9A7bM9vmLZBWZttdTs9FctOzpFYFFz6E5dUnom-8yjMBMFvND71z71a13DRO_FIOOidYcsMVGjZyA6tRyZL9tA_')"></div>
+</div>
+</div>
+<div class="mb-6 break-inside-avoid glass-level-1 rounded-2xl overflow-hidden group">
+<div class="relative overflow-hidden aspect-[3/4]">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="A futuristic car interior dashboard focus, where the standard touchscreen has been replaced by a custom-molded high-fidelity display unit showing a real-time audio visualizer. The surrounding console features custom-milled aluminum knobs and blue fiber-optic lighting that flows along the edges of the cockpit, creating a high-tech immersive environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyReW3Ej4cjB-NKAiSMjWv1GPtoVty00PAYTW9NOJdX7VvjQXwoUOX2gzKMR1GGzrLnvEHMvhFud_h6bfYXl_EvY2v30MpiAdSN6ApgeYxJIH7x-PdjjvPg_fMKcHnYEk_BSvPeuF3gO5sMdGqSZJOxa6wjp5Y3vuizNBki_PqUI3uN2o9vQM0pO_NpbV_xc_y9TKrrRNuZaz433NsCRWF318nFxDhosMBhKGMoYKzrAFMiyKhUoWf1nrCuXr97PQkHqIreyyBs8XF')"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1 space-y-6 self-center">
+<h2 class="font-headline-lg text-headline-lg leading-tight">Hear From Our <span class="text-primary-fixed-dim">Drivers</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">The SoundForce difference is heard in every mile.</p>
+</div>
+<div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="glass-level-2 p-8 rounded-3xl space-y-6 relative overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim/20 absolute -right-4 -top-4 scale-[3]">format_quote</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-background italic">"SoundForce transformed my daily commute into a concert. The detail in the high notes is something I've never experienced in a car before."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full primary-gradient"></div>
+<div>
+<p class="font-headline-md text-sm font-bold">Marcus Chen</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant">TESLA MODEL S PLAID</p>
+</div>
+</div>
+</div>
+<div class="glass-level-2 p-8 rounded-3xl space-y-6 relative overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim/20 absolute -right-4 -top-4 scale-[3]">format_quote</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-background italic">"The bass is incredible. It's tight, deep, and perfectly integrated into the trunk without losing any space. True professionals."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full primary-gradient opacity-80"></div>
+<div>
+<p class="font-headline-md text-sm font-bold">Sarah Jenkins</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant">PORSCHE TAYCAN</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-outline-variant/30">
+<div class="flex flex-col items-center space-y-8 px-margin-mobile max-w-container-max mx-auto text-center">
+<div class="flex items-center gap-3">
+<img alt="SoundForce Logo" class="h-12 w-12 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtaLeNKIjJHf6_9VBVM_5ivjImVL5ZkA_jeQk23H4AxPRXqublCori5E-Ib8RL_Cz0OBqO3C6LmsuQU68_0MTfMsZ72qU44kjgyPPTxQZMoQu_Lu4gqeNEAm6I3AaKBkqXmIabvBjKxJFNp-Jeg8SCIVeOiIbZhj7zaWTMLBfH0QLjFauvpwYZSB0Ip--0RhjnRmaVIxvJdVWItQOYhCPgwDpE3dcPHTtiib_p8mamdcCJ29YNRLT3lsI26sKqA7gHXeYLKN9_pOVa"/>
+<span class="font-headline-md text-headline-md font-extrabold text-primary-fixed-dim tracking-tighter">SoundForce</span>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Installations</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Contact</a>
+</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary-fixed-dim cursor-pointer hover:scale-125 transition-transform">share</span>
+<span class="material-symbols-outlined text-primary-fixed-dim cursor-pointer hover:scale-125 transition-transform">podcasts</span>
+<span class="material-symbols-outlined text-primary-fixed-dim cursor-pointer hover:scale-125 transition-transform">smart_display</span>
+</div>
+<p class="text-on-surface-variant/60 font-body-md text-body-md">© 2024 SoundForce Performance Audio. All Rights Reserved.</p>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center py-3 px-4 pb-safe bg-surface-container/90 backdrop-blur-2xl border-t border-white/5 z-50 rounded-t-xl shadow-[0_-4px_24px_rgba(0,0,0,0.5)]">
+<div class="flex flex-col items-center justify-center text-primary-fixed-dim bg-primary-fixed-dim/10 rounded-xl px-3 py-1 shadow-[0_0_15px_rgba(0,219,233,0.2)]">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary-fixed transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">settings_input_component</span>
+<span class="font-label-caps text-[10px] mt-1">Services</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary-fixed transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-caps text-[10px] mt-1">Gallery</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary-fixed transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-caps text-[10px] mt-1">Book</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for gallery cards
+        document.querySelectorAll('.break-inside-avoid').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>
