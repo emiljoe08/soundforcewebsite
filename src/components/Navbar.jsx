@@ -3,6 +3,11 @@ import './Navbar.css'
 
 export default function Navbar() {
   const location = useLocation()
+  
+  // Check if current route is active (handle both regular and portal routes)
+  const isActiveRoute = (path) => {
+    return location.pathname === path;
+  }
 
   return (
     <nav className="sf-nav">
@@ -14,9 +19,9 @@ export default function Navbar() {
       </div>
       
       <div className="sf-nav-links">
-        <Link to="/" className={location.pathname === '/' ? 'active' : ''}>Home</Link>
-        <Link to="/services" className={location.pathname === '/services' ? 'active' : ''}>Services</Link>
-        <Link to="/contact" className={location.pathname === '/contact' ? 'active' : ''}>Contact</Link>
+        <Link to="/" className={isActiveRoute('/') ? 'active' : ''}>Home</Link>
+        <Link to="/services" className={isActiveRoute('/services') ? 'active' : ''}>Services</Link>
+        <Link to="/contact" className={isActiveRoute('/contact') ? 'active' : ''}>Contact</Link>
       </div>
 
       <div className="sf-nav-meta">

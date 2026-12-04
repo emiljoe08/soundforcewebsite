@@ -8,6 +8,9 @@ import HomePage from './pages/HomePage.jsx';
 import ServicesPage from './pages/ServicesPage.jsx';
 import BookingPage from './pages/BookingPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import PortalLogin from './pages/PortalLogin.jsx';
+import SoundforcePortal from './pages/soundforce-portal.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();

@@ -272,8 +272,8 @@ function BottomEQ() {
   return (
     <div className="bottom-eq-container">
       {bars.map((_, i) => (
-        <div key={i} className="eq-bar" style={{ animationDelay: `${Math.random() * -1.2}s` }} />
-      ))}
+        <div key={i} className="eq-bar" style={{ animationDelay: `${Math.random() * -1.2}s`, animationDuration: '3s' }} />
+      ))}  
     </div>
   );
 }
@@ -585,10 +585,9 @@ export default function HomePage() {
             </section>
 
 
-            {/* â”€â”€ PAGE 2: SERVICES â”€â”€ */}
-            <section className="snap-page" data-label="Services" style={{ background: '#060505' }}>
-              <MarqueeStrip />
-              <div className="sf-section" style={{ paddingTop: '24px', paddingBottom: '24px' }}>
+            {/* ── PAGE 2: SERVICES ── */}
+            <section className="snap-page" data-label="Services" style={{ background: '#060505', position: 'relative' }}>
+              <div className="sf-section" style={{ paddingTop: '100px', paddingBottom: '24px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', maxWidth: '1320px', margin: '0 auto 28px', width: '100%' }}>
                   <div>
                     <div className="section-tag" data-fade>[ <b>02</b> ] What we do</div>
@@ -632,26 +631,77 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
+              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+                <MarqueeStrip />
+              </div>
             </section>
 
-            {/* â”€â”€ PAGE 3: WORK â”€â”€ */}
+            {/* ─── PAGE 3: TESTIMONIALS ─── */}
+            <section className="snap-page" data-label="Testimonials" style={{ background: '#09080a' }}>
+              <div className="sf-section" style={{ paddingTop: '80px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', maxWidth: '1320px', margin: '0 auto 20px', width: '100%' }}>
+                  <div>
+                    <div className="section-tag" data-fade>[ <b>03</b> ] Testimonials</div>
+                    <h2 className="section-title" data-split style={{ marginBottom: 0 }}>What they say.</h2>
+                  </div>
+                </div>
+
+                <div data-line style={{ height: '1px', background: 'rgba(245,240,232,0.07)', maxWidth: '1320px', margin: '0 auto 24px', width: '100%' }} />
+
+                <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', width: '100%', padding: '10px 0', position: 'relative' }}>
+                  <div style={{ display: 'inline-flex', animation: 'marquee 40s linear infinite', gap: '20px' }}>
+                    {[
+                      { text: "Absolutely phenomenal sound quality. The DSP tuning completely transformed my daily commute.", author: "Rahul Menon", car: "Toyota Fortuner" },
+                      { text: "Clean installation, zero rattles, and the signature package hits harder than I ever expected.", author: "Arun Thomas", car: "Honda City" },
+                      { text: "Professional from start to finish. They truly understand the acoustics of modern cars.", author: "Sijo Varghese", car: "Hyundai Creta" },
+                      { text: "Very courteous staff and prompt in providing assistance. They did a custom fabrication for my boot that looks factory-made.", author: "Mathew Kurian", car: "Kia Seltos" },
+                      { text: "One-stop destination for complete audio solutions in Kottayam. Reasonable prices and excellent after-sales support.", author: "Vishnu Prasad", car: "Maruti Swift" },
+                      { text: "Highly knowledgeable team. They guided me to the perfect amp and speaker combo without upselling.", author: "Deepak N", car: "Volkswagen Polo" },
+                    ].concat([
+                      { text: "Absolutely phenomenal sound quality. The DSP tuning completely transformed my daily commute.", author: "Rahul Menon", car: "Toyota Fortuner" },
+                      { text: "Clean installation, zero rattles, and the signature package hits harder than I ever expected.", author: "Arun Thomas", car: "Honda City" },
+                      { text: "Professional from start to finish. They truly understand the acoustics of modern cars.", author: "Sijo Varghese", car: "Hyundai Creta" },
+                      { text: "Very courteous staff and prompt in providing assistance. They did a custom fabrication for my boot that looks factory-made.", author: "Mathew Kurian", car: "Kia Seltos" },
+                      { text: "One-stop destination for complete audio solutions in Kottayam. Reasonable prices and excellent after-sales support.", author: "Vishnu Prasad", car: "Maruti Swift" },
+                      { text: "Highly knowledgeable team. They guided me to the perfect amp and speaker combo without upselling.", author: "Deepak N", car: "Volkswagen Polo" },
+                    ]).map((t, i) => (
+                      <div key={i} style={{ background: '#111013', border: '1px solid rgba(255,255,255,0.07)', padding: '32px', borderRadius: '12px', width: '400px', flexShrink: 0, whiteSpace: 'normal', display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ fontSize: '32px', color: '#c91f1f', marginBottom: '8px', fontFamily: 'serif', lineHeight: 1 }}>"</div>
+                        <p style={{ color: '#f5f0e8', fontSize: '15px', lineHeight: '1.6', marginBottom: '24px', fontStyle: 'italic', flex: 1 }}>{t.text}</p>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                          <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(201,31,31,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', color: '#c91f1f', fontWeight: 'bold' }}>
+                            {t.author.charAt(0)}
+                          </div>
+                          <div>
+                            <div style={{ color: '#f5f0e8', fontSize: '13px', fontWeight: 'bold' }}>{t.author}</div>
+                            <div style={{ color: '#7a7480', fontSize: '11px', fontFamily: "'Space Mono', monospace", marginTop: '4px' }}>{t.car}</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ─── PAGE 4: WORK ─── */}
             <section className="snap-page" data-label="Work" style={{ background: '#060505' }}>
               <div className="sf-section" style={{ paddingTop: '80px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', maxWidth: '1320px', margin: '0 auto 20px', width: '100%' }}>
                   <div>
-                    <div className="section-tag" data-fade>[ <b>03</b> ] Selected work</div>
+                    <div className="section-tag" data-fade>[ <b>04</b> ] Selected work</div>
                     <h2 className="section-title" data-split style={{ marginBottom: 0 }}>Builds we're proud of.</h2>
                   </div>
-                  <Link to="/services" className="btn-sf btn-sf-ghost" data-fade style={{ marginBottom: 4 }}>View all â†’</Link>
+                  <Link to="/services" className="btn-sf btn-sf-ghost" data-fade style={{ marginBottom: 4 }}>View all →</Link>
                 </div>
 
                 <div data-line style={{ height: '1px', background: 'rgba(245,240,232,0.07)', maxWidth: '1320px', margin: '0 auto 20px', width: '100%' }} />
 
                 <div className="archive-grid" style={{ maxWidth: '1320px', margin: '0 auto', width: '100%' }}>
                   {[
-                    { num: '[ 01 ]', icon: 'â—ˆ', title: 'SUV Signature Build', sub: '3-way component Â· DSP tuned' },
-                    { num: '[ 02 ]', icon: 'â—‰', title: 'Sedan Bespoke System', sub: 'Full deadening Â· Subwoofer' },
-                    { num: '[ 03 ]', icon: 'â—Ž', title: 'DSP Recalibration', sub: 'Reference tuned Â· RTA verified' },
+                    { num: '[ 01 ]', icon: '⌂', title: 'SUV Signature Build', sub: '3-way component · DSP tuned' },
+                    { num: '[ 02 ]', icon: '⌂', title: 'Sedan Bespoke System', sub: 'Full deadening · Subwoofer' },
+                    { num: '[ 03 ]', icon: '⌂', title: 'DSP Recalibration', sub: 'Reference tuned · RTA verified' },
                   ].map((item, i) => (
                     <div key={i} className="archive-item">
                       <span className="archive-num">{item.num}</span>
@@ -666,12 +716,12 @@ export default function HomePage() {
               </div>
             </section>
 
-            {/* â”€â”€ PAGE 4: CTA + FOOTER â”€â”€ */}
+            {/* ─── PAGE 5: CTA + FOOTER ─── */}
             <section className="snap-page" data-label="Contact"
               style={{ background: '#060505', textAlign: 'center' }}>
               <div className="sf-section" style={{ alignItems: 'center' }}>
                 <div className="section-tag" data-fade style={{ display: 'flex', justifyContent: 'center', marginBottom: '28px' }}>
-                  [ <b style={{ color: '#FFA228', margin: '0 4px' }}>04</b> ] Get started
+                  [ <b style={{ color: '#FFA228', margin: '0 4px' }}>05</b> ] Get started
                 </div>
                 <h2 className="cta-title-sf">
                   <div style={{ overflow: 'hidden' }}><span className="cta-line" data-fade>Ready to</span></div>
