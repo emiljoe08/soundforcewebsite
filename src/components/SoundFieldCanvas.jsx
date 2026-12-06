@@ -49,7 +49,7 @@ export default function SoundFieldCanvas({ breathing }) {
     const positions = new Float32Array(count * 3)
     const colors = new Float32Array(count * 3)
 
-    const bone = new THREE.Color('#d5d1c7')
+    const bone = new THREE.Color('#F5F5F3')
     const yellow = new THREE.Color('#ffd900')
     const mint = new THREE.Color('#9ae6b4')
 

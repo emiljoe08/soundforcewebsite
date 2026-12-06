@@ -13,10 +13,10 @@
   --surface: #141414;
   --surface-elevated: rgba(20, 20, 20, 0.88);
   --surface-muted: #0D0D0D;
-  --ink: #D5D1C7;
-  --ink-muted: rgba(213, 209, 199, 0.56);
-  --border: rgba(213, 209, 199, 0.14);
-  --border-strong: rgba(213, 209, 199, 0.30);
+  --ink: #F5F5F3;
+  --ink-muted: rgba(245, 245, 243, 0.66);
+  --border: rgba(245, 245, 243, 0.16);
+  --border-strong: rgba(245, 245, 243, 0.34);
   --accent: #FFD900;
   --accent-bright: #FFD900;
   --accent-hover: #E6C300;
