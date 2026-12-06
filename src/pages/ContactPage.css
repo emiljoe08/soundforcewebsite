@@ -1,4 +1,5 @@
 .contact-page {
+  padding-top: 56px;
   padding-bottom: 88px;
 }
 
@@ -177,13 +178,16 @@
 }
 
 .today-tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid rgba(200, 90, 23, 0.3);
-  padding: 1px 7px;
-  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #070707;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
 }
 
 .contact-form-card h2 {

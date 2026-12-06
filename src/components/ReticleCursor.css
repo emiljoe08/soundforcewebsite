@@ -1,0 +1,45 @@
+@media (pointer: fine) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+
+  .nu-cursor-dot,
+  .nu-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+
+  .nu-cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: #d5d1c7;
+  }
+
+  .nu-cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(213, 209, 199, 0.55);
+    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+  }
+
+  .nu-cursor-ring.expanded {
+    width: 52px;
+    height: 52px;
+    border-color: #ffd900;
+  }
+}
+
+@media (pointer: coarse) {
+  .nu-cursor-dot,
+  .nu-cursor-ring {
+    display: none;
+  }
+}

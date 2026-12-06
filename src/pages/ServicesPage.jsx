@@ -1,11 +1,13 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown } from 'lucide-react'
 import './ServicesPage.css'
 
 const services = [
   {
     id: 'speakers',
-    title: 'Speaker Upgrades',
+    title: 'SPEAKER UPGRADES',
+    badge: 'COAXIAL · COMPONENT · 3-WAY',
     description:
       'Replace factory paper cones with component or coaxial speakers for clean vocal imaging and wider soundstage without cutting OEM door harnesses.',
     features: [
@@ -22,7 +24,8 @@ const services = [
   },
   {
     id: 'subwoofers',
-    title: 'Subwoofer Builds',
+    title: 'SUBWOOFER BUILDS',
+    badge: 'UNDER-SEAT · SEALED · PORTED',
     description:
       'Add tight, musical low-end or deep trunk output. Choose compact under-seat solutions or custom-calculated enclosures built to your cabin.',
     features: [
@@ -39,7 +42,8 @@ const services = [
   },
   {
     id: 'amplifiers',
-    title: 'Amplifiers & DSP',
+    title: 'AMPLIFIERS & DSP',
+    badge: 'MONO · MULTI-CH · RTA TUNING',
     description:
       'Deliver clean headroom and calibrated time alignment. We route fused power cabling cleanly and set gains using measurement tools.',
     features: [
@@ -56,7 +60,8 @@ const services = [
   },
   {
     id: 'headunits',
-    title: 'Head Units & CarPlay',
+    title: 'HEAD UNITS & CARPLAY',
+    badge: '7" · 9" · 10" OEM-FIT',
     description:
       'Modernize your dashboard with wireless Apple CarPlay, Android Auto, crisp IPS displays, and retention of factory steering controls and cameras.',
     features: [
@@ -73,7 +78,8 @@ const services = [
   },
   {
     id: 'soundproofing',
-    title: 'Soundproofing & Damping',
+    title: 'SOUNDPROOFING & DAMPING',
+    badge: 'DOORS · BOOT · FULL CABIN',
     description:
       'Reduce tyre roar, door buzz, and heat transfer. Multi-layer butyl and closed-cell foam deadening gives speakers a rigid acoustic baffle.',
     features: [
@@ -91,80 +97,93 @@ const services = [
 ]
 
 export default function ServicesPage() {
+  const [openId, setOpenId] = useState('speakers')
+  const [hoveredId, setHoveredId] = useState(null)
+
   return (
-    <main id="main-content" className="services-page">
-      <section className="services-header">
-        <div className="sf-container">
-          <h1>Car Audio &amp; Acoustic Services</h1>
-          <p className="services-lead">
-            Tailored package tiers for daily drivers and custom builds in Kottayam. Every package includes factory-safe wiring and post-install tuning.
+    <main id="main-content" className="nu-services-page">
+      <div className="nu-services-rail" aria-hidden="true">
+        <span>WORK</span>
+        <div className="nu-services-rail-line" />
+      </div>
+
+      <section className="sf-container nu-services-wrap">
+        <div className="nu-services-top">
+          <h1>DISCIPLINES &amp; PACKAGES</h1>
+          <p>
+            Select any discipline below to inspect hardware scope and choose a Basic, Premium, or Custom installation tier.
           </p>
-
-          <nav className="services-jump-nav" aria-label="Service categories">
-            {services.map((service) => (
-              <a key={service.id} href={`#${service.id}`} className="services-jump-pill">
-                {service.title}
-              </a>
-            ))}
-          </nav>
         </div>
-      </section>
 
-      <section className="services-catalog">
-        <div className="sf-container services-catalog-stack">
-          {services.map((service) => (
-            <article key={service.id} id={service.id} className="service-section">
-              <div className="service-section-info">
-                <h2>{service.title}</h2>
-                <p className="service-section-desc">{service.description}</p>
-                <ul className="service-checklist">
-                  {service.features.map((feature) => (
-                    <li key={feature}>
-                      <Check size={15} strokeWidth={2.2} />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <div
+          className="nu-drum-list"
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          {services.map((service) => {
+            const isOpen = openId === service.id
+            const isActive = hoveredId ? hoveredId === service.id : isOpen
 
-              <div className="service-tiers-grid">
-                {service.tiers.map((tier) => (
-                  <div
-                    key={tier.name}
-                    className={`tier-card ${tier.highlight ? 'tier-card--featured' : ''}`}
-                  >
-                    <div className="tier-card-top">
-                      <div className="tier-card-head">
-                        <h3>{tier.name}</h3>
-                        {tier.highlight && <span className="tier-badge">Popular</span>}
-                      </div>
-                      <p className="tier-desc">{tier.desc}</p>
+            return (
+              <div
+                key={service.id}
+                id={service.id}
+                className={`nu-drum-item ${isActive ? 'active' : ''} ${isOpen ? 'open' : ''}`}
+                onMouseEnter={() => setHoveredId(service.id)}
+              >
+                <button
+                  type="button"
+                  className="nu-drum-trigger"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenId(isOpen ? null : service.id)}
+                >
+                  <span className="nu-drum-title">{service.title}</span>
+                  <span className="nu-drum-meta">
+                    <span className="nu-drum-badge">{service.badge}</span>
+                    <ChevronDown size={18} className={`nu-drum-chevron ${isOpen ? 'rotated' : ''}`} />
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div className="nu-drum-panel">
+                    <div className="nu-drum-info">
+                      <p className="nu-drum-desc">{service.description}</p>
+                      <ul className="nu-drum-checks">
+                        {service.features.map((f) => (
+                          <li key={f}>
+                            <Check size={14} strokeWidth={2.2} />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <Link
-                      to={`/booking?service=${service.id}&tier=${encodeURIComponent(tier.name)}`}
-                      className={tier.highlight ? 'btn-accent tier-cta' : 'btn-secondary tier-cta'}
-                    >
-                      Select &amp; Book <ArrowRight size={15} strokeWidth={2} />
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
-      <section className="services-custom-band">
-        <div className="sf-container services-custom-inner">
-          <div>
-            <h2>Need a vehicle-specific recommendation?</h2>
-            <p>
-              Tell us your car make, model, and budget — we’ll recommend the cleanest speaker, amp, or damping combination.
-            </p>
-          </div>
-          <Link to="/booking?service=consultation" className="btn-primary">
-            Book Free Consultation <ArrowRight size={16} strokeWidth={2} />
-          </Link>
+                    <div className="nu-drum-tiers">
+                      {service.tiers.map((tier) => (
+                        <div
+                          key={tier.name}
+                          className={`nu-tier-box ${tier.highlight ? 'featured' : ''}`}
+                        >
+                          <div>
+                            <div className="nu-tier-head">
+                              <h3>{tier.name}</h3>
+                              {tier.highlight && <span className="nu-tier-tag">POPULAR</span>}
+                            </div>
+                            <p className="nu-tier-desc">{tier.desc}</p>
+                          </div>
+                          <Link
+                            to={`/booking?service=${service.id}&tier=${encodeURIComponent(tier.name)}`}
+                            className="btn-primary nu-tier-btn"
+                          >
+                            SELECT &amp; BOOK <ArrowRight size={14} />
+                          </Link>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
       </section>
     </main>

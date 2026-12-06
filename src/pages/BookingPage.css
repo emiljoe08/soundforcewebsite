@@ -1,4 +1,5 @@
 .booking-page {
+  padding-top: 56px;
   padding-bottom: 88px;
 }
 
@@ -83,12 +84,12 @@
 
 .booking-step.active .booking-step-num {
   background: var(--accent);
-  color: #FFFFFF;
+  color: #070707;
 }
 
 .booking-step.done .booking-step-num {
   background: var(--success);
-  color: #FFFFFF;
+  color: #070707;
 }
 
 /* Main Panel */
@@ -176,7 +177,7 @@
 .service-select-card.selected .service-select-icon {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: #070707;
 }
 
 .service-select-text {
@@ -279,11 +280,11 @@
 .calendar-day.selected:hover:not(:disabled) {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: #070707;
 }
 
 .calendar-day.disabled {
-  color: rgba(247, 234, 226, 0.26);
+  color: rgba(213, 209, 199, 0.24);
   cursor: not-allowed;
 }
 
@@ -325,7 +326,7 @@
 .timeslot-chip.selected {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: #070707;
 }
 
 .timeslots-empty {

@@ -1,85 +1,45 @@
-.sf-footer {
-  background: var(--surface-muted);
-  border-top: 1px solid var(--border);
-  padding: 64px 0 32px;
+.hud-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  padding: 14px 48px;
+  pointer-events: none;
 }
 
-.sf-footer-grid {
+.hud-bottom-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: 48px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  gap: 16px;
 }
 
-.sf-footer-title {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: 12px;
-}
-
-.sf-footer-desc {
-  font-size: 14px;
-  color: var(--ink-muted);
-  max-width: 40ch;
-  line-height: 1.65;
-  margin-bottom: 16px;
-}
-
-.sf-footer-hours {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.sf-footer-col h3 {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.hud-bottom-link {
+  pointer-events: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 14px;
-}
-
-.sf-footer-col ul {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.sf-footer-col a {
-  font-size: 14px;
   color: var(--ink-muted);
   transition: color 0.2s ease;
 }
 
-.sf-footer-col a:hover {
-  color: var(--accent-bright);
-}
-
-.sf-footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 24px;
-  font-size: 13px;
-  color: var(--ink-muted);
+.hud-bottom-link:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 900px) {
-  .sf-footer-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .hud-bottom {
+    position: static;
+    border-top: 1px solid var(--border);
+    padding: 18px 20px;
   }
 
-  .sf-footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
+  .hud-bottom-grid {
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: start;
+    gap: 12px;
   }
 }

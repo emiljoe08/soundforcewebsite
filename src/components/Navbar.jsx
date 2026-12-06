@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, Phone, ArrowUpRight } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import './Navbar.css'
 
-export default function Navbar() {
+export default function Navbar({ soundOn, onToggleSound }) {
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -22,59 +22,71 @@ export default function Navbar() {
   const isActive = (path) => location.pathname === path
 
   return (
-    <header className="sf-header">
-      <div className="sf-container sf-nav-inner">
-        <Link to="/" className="sf-brand" aria-label="SoundForce Audios home">
-          <img src="/logo.png" alt="SoundForce Audios" className="sf-brand-logo" />
-        </Link>
-
-        <nav className="sf-nav-links" aria-label="Primary navigation">
-          <Link to="/" className={`sf-nav-link ${isActive('/') ? 'active' : ''}`}>Home</Link>
-          <Link to="/services" className={`sf-nav-link ${isActive('/services') ? 'active' : ''}`}>Services</Link>
-          <Link to="/booking" className={`sf-nav-link ${isActive('/booking') ? 'active' : ''}`}>Booking</Link>
-          <Link to="/contact" className={`sf-nav-link ${isActive('/contact') ? 'active' : ''}`}>Contact</Link>
+    <>
+      <header className="hud-top">
+        <nav className="hud-nav-grid" aria-label="Primary navigation">
+          <Link to="/" className={`hud-nav-link ${isActive('/') ? 'active' : ''}`}>MAIN</Link>
+          <Link to="/services" className={`hud-nav-link ${isActive('/services') ? 'active' : ''}`}>SERVICES</Link>
+          <Link to="/booking" className={`hud-nav-link ${isActive('/booking') ? 'active' : ''}`}>BOOKING</Link>
+          <Link to="/contact" className={`hud-nav-link ${isActive('/contact') ? 'active' : ''}`}>CONTACT</Link>
         </nav>
 
-        <div className="sf-nav-actions">
-          <a href="tel:+917907077063" className="sf-nav-phone tabular">
-            <Phone size={14} strokeWidth={1.8} />
-            <span>+91 79070 77063</span>
-          </a>
-          <Link to="/booking" className="sf-nav-pill-cta">
-            <span>Book Slot</span>
-            <span className="sf-pill-circle" aria-hidden="true">
-              <ArrowUpRight size={14} strokeWidth={2.2} />
-            </span>
-          </Link>
-          <button
-            type="button"
-            className="sf-menu-toggle"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <X size={20} strokeWidth={1.8} /> : <Menu size={20} strokeWidth={1.8} />}
-          </button>
-        </div>
-      </div>
-
-      {menuOpen && (
-        <nav className="sf-mobile-drawer" aria-label="Mobile navigation">
-          <div className="sf-container sf-mobile-drawer-inner">
-            <Link to="/" className={`sf-mobile-link ${isActive('/') ? 'active' : ''}`}>Home</Link>
-            <Link to="/services" className={`sf-mobile-link ${isActive('/services') ? 'active' : ''}`}>Services &amp; Packages</Link>
-            <Link to="/booking" className={`sf-mobile-link ${isActive('/booking') ? 'active' : ''}`}>Book Installation</Link>
-            <Link to="/contact" className={`sf-mobile-link ${isActive('/contact') ? 'active' : ''}`}>Contact &amp; Workshop</Link>
-            <div className="sf-mobile-footer">
-              <a href="tel:+917907077063" className="btn-secondary sf-mobile-btn">
-                <Phone size={15} strokeWidth={1.8} />
-                +91 79070 77063
-              </a>
-              <Link to="/booking" className="btn-primary sf-mobile-btn">Book Slot</Link>
-            </div>
+        <div className="hud-mobile-bar">
+          <Link to="/" className="hud-mobile-brand">soundforce</Link>
+          <div className="hud-top-right">
+            <button
+              type="button"
+              className="hud-sound-mobile"
+              aria-pressed={soundOn}
+              onClick={onToggleSound}
+            >
+              {soundOn ? 'SND ON' : 'SND OFF'}
+            </button>
+            <button
+              type="button"
+              className="hud-menu-toggle"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={18} strokeWidth={1.8} /> : <Menu size={18} strokeWidth={1.8} />}
+            </button>
           </div>
-        </nav>
-      )}
-    </header>
+        </div>
+
+        {menuOpen && (
+          <nav className="hud-mobile-drawer" aria-label="Mobile navigation">
+            <Link to="/" className={`hud-mobile-link ${isActive('/') ? 'active' : ''}`}>01 // MAIN</Link>
+            <Link to="/services" className={`hud-mobile-link ${isActive('/services') ? 'active' : ''}`}>02 // SERVICES</Link>
+            <Link to="/booking" className={`hud-mobile-link ${isActive('/booking') ? 'active' : ''}`}>03 // BOOKING</Link>
+            <Link to="/contact" className={`hud-mobile-link ${isActive('/contact') ? 'active' : ''}`}>04 // CONTACT</Link>
+          </nav>
+        )}
+      </header>
+
+      <aside className="hud-right-rail" aria-label="Studio status and sound control">
+        <div className="hud-colophon">
+          © 2026 SOUNDFORCE AUDIOS — KOTTAYAM, KERALA
+        </div>
+        <button
+          type="button"
+          className={`hud-sound-btn ${soundOn ? 'on' : ''}`}
+          aria-pressed={soundOn}
+          onClick={onToggleSound}
+        >
+          <span className="hud-sound-wave" aria-hidden="true">
+            <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+              <path
+                d={soundOn ? 'M1 6 Q 4 1, 7 6 T 13 6 T 19 6' : 'M1 6 L 19 6'}
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+          <span>SOUND</span>
+        </button>
+      </aside>
+    </>
   )
 }
