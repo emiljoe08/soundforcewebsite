@@ -1,144 +1,172 @@
 import { Link } from 'react-router-dom'
-import { Speaker, Disc3, Headphones, Monitor, ShieldCheck, ArrowRight, Check } from 'lucide-react'
-import Footer from '../components/Footer.jsx'
+import { ArrowRight, Check } from 'lucide-react'
 import './ServicesPage.css'
 
 const services = [
   {
     id: 'speakers',
-    icon: <Speaker size={32} />,
     title: 'Speaker Upgrades',
-    description: 'Replace your factory speakers with premium components for dramatically improved clarity, imaging, and soundstage. We handle everything from simple drop-in replacements to custom fabrication.',
-    features: ['Component & coaxial speakers', 'Tweeter upgrades', 'Custom mounting rings & adapters', 'Sound tuning & balancing'],
+    description:
+      'Replace factory paper cones with component or coaxial speakers for clean vocal imaging and wider soundstage without cutting OEM door harnesses.',
+    features: [
+      'Component & coaxial speakers',
+      'Tweeter pillar & sail-panel integration',
+      'Custom mounting rings & foam gaskets',
+      'Acoustic phase & balance tuning',
+    ],
     tiers: [
-      { name: 'Basic', price: '₹3,999', desc: 'Coaxial speaker swap (front pair)', highlight: false },
-      { name: 'Premium', price: '₹8,999', desc: 'Component speakers + tweeters + crossover', highlight: true },
-      { name: 'Custom', price: '₹15,999+', desc: 'Full 3-way setup with custom fabrication', highlight: false },
+      { name: 'Basic', desc: 'Coaxial speaker swap (front pair)', highlight: false },
+      { name: 'Premium', desc: 'Component speakers + tweeters + crossover', highlight: true },
+      { name: 'Custom', desc: 'Full 3-way setup with custom fabrication', highlight: false },
     ],
   },
   {
     id: 'subwoofers',
-    icon: <Disc3 size={32} />,
     title: 'Subwoofer Builds',
-    description: 'Feel the bass. From compact under-seat subs to trunk-filling custom enclosures, we design and build subwoofer systems that deliver deep, clean, and powerful low-end.',
-    features: ['Custom enclosure design (ported/sealed)', 'Single & dual sub configurations', 'LED-lit showpiece builds', 'Trunk & under-seat options'],
+    description:
+      'Add tight, musical low-end or deep trunk output. Choose compact under-seat solutions or custom-calculated enclosures built to your cabin.',
+    features: [
+      'Custom sealed & ported enclosures',
+      'Single & dual sub configurations',
+      'Under-seat & spare-wheel options',
+      'Clean boot integration',
+    ],
     tiers: [
-      { name: 'Basic', price: '₹7,999', desc: 'Single 10" sub with prefab box', highlight: false },
-      { name: 'Premium', price: '₹14,999', desc: 'Single 12" sub with custom ported enclosure', highlight: true },
-      { name: 'Custom', price: '₹24,999+', desc: 'Dual sub setup with LED-lit custom build', highlight: false },
+      { name: 'Basic', desc: 'Single 10" sub with prefab box', highlight: false },
+      { name: 'Premium', desc: 'Single 12" sub with custom ported enclosure', highlight: true },
+      { name: 'Custom', desc: 'Dual sub setup with custom enclosure build', highlight: false },
     ],
   },
   {
     id: 'amplifiers',
-    icon: <Headphones size={32} />,
-    title: 'Amplifiers',
-    description: 'Power your system properly. We install and tune mono, 2-channel, 4-channel, and multi-channel amplifiers with clean wiring and proper gain structure.',
-    features: ['Mono & multi-channel amps', 'DSP integration & tuning', 'Clean power wiring & fusing', 'Big 3 upgrade available'],
+    title: 'Amplifiers & DSP',
+    description:
+      'Deliver clean headroom and calibrated time alignment. We route fused power cabling cleanly and set gains using measurement tools.',
+    features: [
+      'Mono, 2-channel & 4-channel amps',
+      'DSP integration & RTA calibration',
+      'OFC power wiring & inline fusing',
+      'Big 3 electrical upgrade available',
+    ],
     tiers: [
-      { name: 'Basic', price: '₹5,499', desc: '2-channel amp + wiring kit', highlight: false },
-      { name: 'Premium', price: '₹12,999', desc: '4-channel amp + sub amp + full wiring', highlight: true },
-      { name: 'Custom', price: '₹19,999+', desc: 'Multi-amp setup with DSP processor', highlight: false },
+      { name: 'Basic', desc: '2-channel amp + wiring kit', highlight: false },
+      { name: 'Premium', desc: '4-channel amp + sub amp + full wiring', highlight: true },
+      { name: 'Custom', desc: 'Multi-amp setup with DSP processor', highlight: false },
     ],
   },
   {
     id: 'headunits',
-    icon: <Monitor size={32} />,
-    title: 'Head Units',
-    description: 'Upgrade your dashboard with modern touchscreen head units featuring Android Auto, Apple CarPlay, navigation, and high-resolution audio output.',
-    features: ['Android Auto & Apple CarPlay', 'Touchscreen displays (7" / 9" / 10")', 'OEM steering wheel integration', 'Backup camera compatible'],
+    title: 'Head Units & CarPlay',
+    description:
+      'Modernize your dashboard with wireless Apple CarPlay, Android Auto, crisp IPS displays, and retention of factory steering controls and cameras.',
+    features: [
+      'Wireless Android Auto & Apple CarPlay',
+      '7", 9" & 10" high-brightness screens',
+      'OEM steering wheel control retention',
+      'AHD reverse & 360° camera support',
+    ],
     tiers: [
-      { name: 'Basic', price: '₹6,999', desc: '7" aftermarket touchscreen', highlight: false },
-      { name: 'Premium', price: '₹14,999', desc: '9" Android with CarPlay + camera', highlight: true },
-      { name: 'Custom', price: '₹22,999+', desc: 'OEM-style unit with DSP output', highlight: false },
+      { name: 'Basic', desc: '7" aftermarket touchscreen', highlight: false },
+      { name: 'Premium', desc: '9" Android with CarPlay + camera', highlight: true },
+      { name: 'Custom', desc: 'OEM-style unit with optical/DSP output', highlight: false },
     ],
   },
   {
     id: 'soundproofing',
-    icon: <ShieldCheck size={32} />,
     title: 'Soundproofing & Damping',
-    description: 'Eliminate road noise, vibrations, and rattles. Our professional damping treatments transform your cabin into a quiet, acoustically treated listening environment.',
-    features: ['Door panel damping', 'Floor & firewall treatment', 'Trunk / boot deadening', 'Vibration-free speaker mounting'],
+    description:
+      'Reduce tyre roar, door buzz, and heat transfer. Multi-layer butyl and closed-cell foam deadening gives speakers a rigid acoustic baffle.',
+    features: [
+      'Inner & outer door skin damping',
+      'Floor & firewall acoustic treatment',
+      'Boot & wheel-arch deadening',
+      'Rattle-free trim reassembly',
+    ],
     tiers: [
-      { name: 'Basic', price: '₹4,999', desc: 'Front doors only (2 doors)', highlight: false },
-      { name: 'Premium', price: '₹9,999', desc: 'All 4 doors + trunk', highlight: true },
-      { name: 'Custom', price: '₹17,999+', desc: 'Full vehicle — doors, floor, roof, trunk', highlight: false },
+      { name: 'Basic', desc: 'Front doors only (2 doors)', highlight: false },
+      { name: 'Premium', desc: 'All 4 doors + trunk', highlight: true },
+      { name: 'Custom', desc: 'Full vehicle — doors, floor, roof, trunk', highlight: false },
     ],
   },
 ]
 
 export default function ServicesPage() {
   return (
-    <main className="services-page">
-      {/* Page Header */}
-      <section className="services-page__header">
-        <div className="section-tag">[ <b>Services</b> ] What we offer</div>
-        <h1 className="section-title">Premium Car Audio <span style={{ color: 'var(--red)' }}>Installations</span></h1>
-        <p>
-          From basic speaker swaps to full custom show-car builds — we have the expertise and
-          premium components to transform any vehicle's sound system.
-        </p>
+    <main id="main-content" className="services-page">
+      <section className="services-header">
+        <div className="sf-container">
+          <h1>Car Audio &amp; Acoustic Services</h1>
+          <p className="services-lead">
+            Tailored package tiers for daily drivers and custom builds in Kottayam. Every package includes factory-safe wiring and post-install tuning.
+          </p>
+
+          <nav className="services-jump-nav" aria-label="Service categories">
+            {services.map((service) => (
+              <a key={service.id} href={`#${service.id}`} className="services-jump-pill">
+                {service.title}
+              </a>
+            ))}
+          </nav>
+        </div>
       </section>
 
-      {/* Services List */}
-      <section className="services-page__list">
-        {services.map((service, index) => (
-          <div key={service.id} className="service-block">
-            <div className="service-block__header">
-              <div className="service-block__icon">{service.icon}</div>
-              <div>
-                <h2 className="service-block__title">{service.title}</h2>
-                <p className="service-block__desc">{service.description}</p>
-              </div>
-            </div>
-
-            <div className="service-block__content">
-              {/* Features */}
-              <div className="service-block__features">
-                <h4>What's Included</h4>
-                <ul>
-                  {service.features.map((f, i) => (
-                    <li key={i}>
-                      <Check size={16} className="service-block__check" />
-                      <span>{f}</span>
+      <section className="services-catalog">
+        <div className="sf-container services-catalog-stack">
+          {services.map((service) => (
+            <article key={service.id} id={service.id} className="service-section">
+              <div className="service-section-info">
+                <h2>{service.title}</h2>
+                <p className="service-section-desc">{service.description}</p>
+                <ul className="service-checklist">
+                  {service.features.map((feature) => (
+                    <li key={feature}>
+                      <Check size={15} strokeWidth={2.2} />
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Pricing Tiers */}
-              <div className="service-block__tiers">
-                {service.tiers.map((tier, i) => (
+              <div className="service-tiers-grid">
+                {service.tiers.map((tier) => (
                   <div
-                    key={i}
-                    className={`tier-card ${tier.highlight ? 'tier-card--popular' : ''}`}
+                    key={tier.name}
+                    className={`tier-card ${tier.highlight ? 'tier-card--featured' : ''}`}
                   >
-                    {tier.highlight && <span className="tier-card__badge">Most Popular</span>}
-                    <h4 className="tier-card__name">{tier.name}</h4>
-                    <span className="tier-card__price">{tier.price}</span>
-                    <p className="tier-card__desc">{tier.desc}</p>
-                    <Link to="/booking" className="btn-sf btn-sf-ghost" style={{ padding: '12px 24px', width: '100%' }}>
-                      Book This
+                    <div className="tier-card-top">
+                      <div className="tier-card-head">
+                        <h3>{tier.name}</h3>
+                        {tier.highlight && <span className="tier-badge">Popular</span>}
+                      </div>
+                      <p className="tier-desc">{tier.desc}</p>
+                    </div>
+                    <Link
+                      to={`/booking?service=${service.id}&tier=${encodeURIComponent(tier.name)}`}
+                      className={tier.highlight ? 'btn-accent tier-cta' : 'btn-secondary tier-cta'}
+                    >
+                      Select &amp; Book <ArrowRight size={15} strokeWidth={2} />
                     </Link>
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
-        ))}
+            </article>
+          ))}
+        </div>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="services-page__cta">
-        <h2>Not sure what you need?</h2>
-        <p className="service-block__desc" style={{ margin: '0 auto 40px' }}>
-          Book a free consultation — we'll inspect your vehicle and recommend the perfect setup.
-        </p>
-        <Link to="/booking" className="btn-sf btn-sf-primary">
-          Book Free Consultation
-        </Link>
+      <section className="services-custom-band">
+        <div className="sf-container services-custom-inner">
+          <div>
+            <h2>Need a vehicle-specific recommendation?</h2>
+            <p>
+              Tell us your car make, model, and budget — we’ll recommend the cleanest speaker, amp, or damping combination.
+            </p>
+          </div>
+          <Link to="/booking?service=consultation" className="btn-primary">
+            Book Free Consultation <ArrowRight size={16} strokeWidth={2} />
+          </Link>
+        </div>
       </section>
-      
-      <Footer />
     </main>
   )
 }
