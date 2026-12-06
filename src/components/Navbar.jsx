@@ -32,7 +32,9 @@ export default function Navbar({ soundOn, onToggleSound }) {
         </nav>
 
         <div className="hud-mobile-bar">
-          <Link to="/" className="hud-mobile-brand">soundforce</Link>
+          <Link to="/" className="hud-mobile-brand">
+            {location.pathname === '/' ? '' : 'soundforce'}
+          </Link>
           <div className="hud-top-right">
             <button
               type="button"

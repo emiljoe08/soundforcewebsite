@@ -50,6 +50,7 @@
   display: flex;
   align-items: stretch;
   overflow: hidden;
+  user-select: none;
 }
 
 .sf-container.nu-hero-inner {
@@ -68,21 +69,12 @@
   gap: 16px;
 }
 
-.nu-identity strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-}
-
-.nu-identity span {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-  letter-spacing: 0.08em;
+.nu-hero-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
 }
 
 .nu-micro-note {

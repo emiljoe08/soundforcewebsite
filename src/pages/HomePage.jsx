@@ -108,7 +108,16 @@ export default function HomePage() {
       <SoundFieldCanvas breathing={breathing} />
 
       {/* 1. Pure Spatial 3D Hero */}
-      <section className="nu-section nu-hero">
+      <section
+        className={`nu-section nu-hero ${breathing ? 'is-dropping' : ''}`}
+        onPointerDown={(e) => {
+          if (e.target.closest('a')) return
+          setBreathing(true)
+        }}
+        onPointerUp={() => setBreathing(false)}
+        onPointerLeave={() => setBreathing(false)}
+        onPointerCancel={() => setBreathing(false)}
+      >
         <div className="nu-left-rail" aria-hidden="true">
           <span>INTRO</span>
           <div className="nu-rail-line" />
@@ -116,10 +125,7 @@ export default function HomePage() {
 
         <div className="sf-container nu-hero-inner">
           <div className="nu-hero-top">
-            <div className="nu-identity">
-              <strong>soundforce audios</strong>
-              <span>aka kottayam studio</span>
-            </div>
+            <img src="/logo.png" alt="SoundForce Audios" className="nu-hero-logo" />
             <div className="nu-micro-note tabular">{glitchText}</div>
           </div>
 
@@ -141,13 +147,10 @@ export default function HomePage() {
             <button
               type="button"
               className={`nu-breathe-prompt ${breathing ? 'active' : ''}`}
-              onPointerDown={() => setBreathing(true)}
-              onPointerUp={() => setBreathing(false)}
-              onPointerLeave={() => setBreathing(false)}
               onKeyDown={(e) => e.key === ' ' && setBreathing(true)}
               onKeyUp={() => setBreathing(false)}
             >
-              {breathing ? 'SWEEPING SUB WAVE — RELEASE' : 'HOLD TO BREATHE IN, RELEASE'}
+              {breathing ? 'DROPPING 55HZ SUB — RELEASE' : 'HOLD ANYWHERE TO DROP BASS, RELEASE'}
             </button>
 
             <p className="nu-hero-desc">
