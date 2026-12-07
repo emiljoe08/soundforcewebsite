@@ -55,7 +55,8 @@
 }
 
 .boot-logo {
-  height: clamp(44px, 7vw, 68px);
+  height: clamp(64px, 9.5vw, 132px);
+  max-width: 78vw;
   width: auto;
   object-fit: contain;
   filter: brightness(0) invert(1);

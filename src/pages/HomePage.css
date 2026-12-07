@@ -70,7 +70,8 @@
 }
 
 .nu-hero-logo {
-  height: 54px;
+  height: clamp(44px, 4.8vw, 88px);
+  max-width: 65vw;
   width: auto;
   object-fit: contain;
   filter: brightness(0) invert(1);
