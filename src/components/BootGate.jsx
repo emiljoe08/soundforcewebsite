@@ -43,7 +43,7 @@ export default function BootGate({ onEnter }) {
       </div>
 
       <div className="boot-center">
-        <div className="boot-wordmark">soundforce</div>
+        <img src="/logo.png" alt="SoundForce Audios" className="boot-logo" />
         <div className="boot-actions">
           <button type="button" className="btn-primary boot-enter-btn" onClick={() => triggerEnter(true)}>
             ENTER <ArrowRight size={14} strokeWidth={2} />
