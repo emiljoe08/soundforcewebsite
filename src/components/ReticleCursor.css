@@ -5,6 +5,13 @@
     cursor: none;
   }
 
+  .nu-cursor-trail {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
   .nu-cursor-dot,
   .nu-cursor-ring {
     position: fixed;
@@ -38,6 +45,13 @@
 }
 
 @media (pointer: coarse) {
+  .nu-cursor-trail {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
   .nu-cursor-dot,
   .nu-cursor-ring {
     display: none;
